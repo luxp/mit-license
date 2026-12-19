@@ -2,7 +2,7 @@
 
 This is the MIT License I use for my open-source projects.
 
-**[Read the full license](./LICENSE)**
+**[View the license online](https://mit-license.luxianpo.com)** · [Plain text](./LICENSE)
 
 You can use, modify, and distribute software covered by this license, including for commercial purposes. You must include the copyright and permission notices in all copies or substantial portions of the software.
 

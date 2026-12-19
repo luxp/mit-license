@@ -1,0 +1,112 @@
+---
+layout: null
+---
+{% capture license %}{% include_relative LICENSE %}{% endcapture %}
+{% capture paragraph %}
+
+{% endcapture %}
+{% assign blocks = license | strip | split: paragraph %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MIT License · Xianpo Lu</title>
+  <meta name="description" content="Read, copy, or download the MIT License for Xianpo Lu’s open-source projects.">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #faf9f5; --ink: #202923; --muted: #59645d;
+      --rule: #d6dbd3; --accent: #17583f;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #151a17; --ink: #eeefe8; --muted: #afbcb3;
+        --rule: #39453e; --accent: #97dfba;
+      }
+    }
+    body {
+      margin: auto; max-width: 44rem; padding: 0 6vw;
+      background: var(--paper); color: var(--ink);
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+    header, footer, .actions, a, button {
+      display: flex; align-items: center; gap: .6rem;
+    }
+    header, footer {
+      justify-content: space-between; flex-wrap: wrap;
+      padding: 1.5rem 0; font-size: .9rem; color: var(--muted);
+    }
+    header { border-bottom: 1px solid var(--rule); }
+    header a { color: var(--ink); font-weight: 650; }
+    header svg { color: var(--accent); }
+    footer { border-top: 1px solid var(--rule); }
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: .2em; }
+    main { padding: clamp(2rem, 6vw, 4rem) 0; }
+    h1 { margin: 0; font: 500 clamp(3rem, 9vw, 5rem)/1.1 Georgia, serif; letter-spacing: -.055em; }
+    .copyright { color: var(--muted); margin: .75rem 0 1.6rem; }
+    .actions { flex-wrap: wrap; margin-bottom: 2.4rem; }
+    button, .download {
+      cursor: pointer; padding: .65rem 1rem; border-radius: .5rem;
+      font: 600 .9rem/1.5 system-ui, sans-serif; border: 1px solid var(--rule);
+    }
+    button { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+    button:hover, .download:hover { opacity: .82; text-decoration: none; }
+    svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    article { font: 1.15rem/1.75 Georgia, serif; }
+    article p { margin: 0; }
+    article p + p { margin-top: 1.3em; }
+    article p:last-child { font: .92rem/1.75 system-ui, sans-serif; color: var(--muted); }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="https://github.com/luxp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-5 0h10M3 7l9-2 9 2M5 7l-4 8h8L5 7zm14 0-4 8h8l-4-8zM1 15q4 5 8 0m6 0q4 5 8 0"/></svg>
+      Xianpo Lu
+    </a>
+    <a href="https://github.com/luxp/mit-license">View on GitHub ↗</a>
+  </header>
+  <main>
+    <h1>{{ blocks[0] | escape }}</h1>
+    <p class="copyright">{{ blocks[1] | escape }}</p>
+    <div class="actions">
+      <button type="button" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>
+        <span aria-live="polite">Copy license</span>
+      </button>
+      <a class="download" href="./LICENSE" download="LICENSE">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+        Download
+      </a>
+    </div>
+    <article>
+      {% for block in blocks offset:2 %}
+      <p>{{ block | escape }}</p>
+      {% endfor %}
+    </article>
+  </main>
+  <footer>
+    <span>SPDX: MIT</span>
+    <a href="https://raw.githubusercontent.com/luxp/mit-license/main/LICENSE">Plain text ↗</a>
+  </footer>
+  <script>
+    const button = document.querySelector('button');
+    const label = button.querySelector('span');
+    let timer;
+    if (navigator.clipboard) button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText({{ license | jsonify }});
+        label.textContent = 'Copied!';
+      } catch {
+        label.textContent = 'Copy failed — try Plain text';
+      }
+      clearTimeout(timer);
+      timer = setTimeout(() => { label.textContent = 'Copy license'; }, 3000);
+    });
+  </script>
+</body>
+</html>
